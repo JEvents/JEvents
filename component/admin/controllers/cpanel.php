@@ -514,7 +514,7 @@ class AdminCpanelController extends AdminController
 
 		$db = Factory::getDbo();
 		// Getting the asset table
-		$table = Table::getInstance('Asset', 'Table', array('dbo' => $db));
+        $table = Table::getInstance('asset');
 
 		// Getting the categories id's
 		$db->setQuery("SELECT * FROM #__categories WHERE extension='com_jevents'");
