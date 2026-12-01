@@ -296,6 +296,7 @@ class DataModel
 		else
 		{
 			$rows = array();
+            $icalrows = array();
 		}
         $data['rows'] = $icalrows;
 		$rowcount = count($rows);
