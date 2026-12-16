@@ -634,6 +634,27 @@ function JEventsParseRoute( &$segments ) {
     }
     */
 
+    if (isset($vars['year']))
+    {
+        JLoader::register('JEVHelper', JPATH_SITE . "/components/com_jevents/libraries/helper.php");
+        if (method_exists("JEVHelper", "getMinYear"))
+        {
+            $minyear = JEVHelper::getMinYear();
+            $maxyear = JEVHelper::getMaxYear();
+        }
+        else
+        {
+            $params  = ComponentHelper::getParams(JEV_COM_COMPONENT);
+            $minyear = $params->get("com_earliestyear", 1970);
+            $maxyear = $params->get("com_latestyear", 2150);
+        }
+
+        if ((int) $vars['year'] > $maxyear || (int)$vars['year'] < $minyear)
+        {
+            throw new \Exception(Text::_('JEV_INVALID_DATE'), 404);
+        }
+
+    }
     return $vars;
 
 }
@@ -1190,6 +1211,27 @@ function JEventsParseRouteNew( &$segments, $task ) {
         $segments = array();
     }
     */
+
+    if (isset($vars['year']))
+    {
+        JLoader::register('JEVHelper', JPATH_SITE . "/components/com_jevents/libraries/helper.php");
+        if (method_exists("JEVHelper", "getMinYear"))
+        {
+            $minyear = JEVHelper::getMinYear();
+            $maxyear = JEVHelper::getMaxYear();
+        }
+        else
+        {
+            $params  = ComponentHelper::getParams(JEV_COM_COMPONENT);
+            $minyear = $params->get("com_earliestyear", 1970);
+            $maxyear = $params->get("com_latestyear", 2150);
+        }
+
+        if ((int) $vars['year'] > $maxyear || (int)$vars['year'] < $minyear)
+        {
+            throw new \Exception(Text::_('JEV_INVALID_DATE'), 404);
+        }
+    }
 
     return $vars;
 
