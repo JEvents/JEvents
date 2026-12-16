@@ -465,8 +465,8 @@ $deprecatedIdentifiers = [
     'use Joomla\Application\Cli\Output\Processor\ColorProcessor'     => 'use Joomla\CMS\Application\CLI\Output\Processor\ColorProcessor',
     'use Joomla\Application\Cli\Output\Processor\ProcessorInterface' => 'use Joomla\CMS\Application\CLI\Output\Processor\ProcessorInterface',
 
-    'JFile'              => 'use Joomla\CMS\Filesystem\File',
-    'JFolder'            => 'use Joomla\CMS\Filesystem\Folder',
+    'JFile'              => 'use Joomla\Filesystem\File',
+    'JFolder'            => 'use Joomla\Filesystem\Folder',
     'JFilesystemHelper'  => 'use Joomla\CMS\Filesystem\FilesystemHelper',
     'JFilesystemPatcher' => 'use Joomla\CMS\Filesystem\Patcher',
     'JPath'              => 'use Joomla\CMS\Filesystem\Path',
