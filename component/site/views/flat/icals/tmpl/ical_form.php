@@ -21,7 +21,7 @@ echo "<h2 id='cal_title'>" . Text::_('JEV_ICAL_EXPORT') . "</h2>\n";
 if ($input->getString("submit", "") != "")
 {
 
-	$categories = $input->post->get('categories', array(0), null);
+	$categories = $input->post->get('categories', array(0), 'array');
 
 	$cats = array();
 	foreach ($categories AS $cid)
@@ -35,7 +35,7 @@ if ($input->getString("submit", "") != "")
 	if (is_array($cats) && count($cats) == 0)
 		$cats[] = 0;
 
-	$years = JEVHelper::forceIntegerArray($input->post->get('years', array(0), null), true);
+	$years = JEVHelper::forceIntegerArray($input->post->get('years', array(0), 'array'), true);
 	$catsImploded	= implode(",", $cats);
 
 	$link = Uri::root() . "index.php?option=com_jevents&task=icals.export&format=ical";
@@ -127,12 +127,12 @@ else
 				// All categories
 				$cb      = "<input id=\"clearCategories\" name=\"categories[]\" value=\"0\" type=\"checkbox\" onclick='clearIcalCategories(this);' ";
 				$checked = false;
-				if (!$input->post->get('categories', 0, null))
+				if (!$input->post->get('categories', 0, 'array'))
 				{
 					$cb      = $cb . " CHECKED";
 					$checked = true;
 				}
-				else if ($input->post->get('categories', 0, null) && in_array(0, $input->post->get('categories', '', null)))
+				else if ($input->post->get('categories', 0, 'array') && in_array(0, $input->post->get('categories', '', 'array')))
 				{
 					$cb      = $cb . " CHECKED";
 					$checked = true;
@@ -147,11 +147,11 @@ else
 						if (!in_array($c->id, $accessiblecats))
 							continue;
 						$cb = "<input id=\"clearCategories\" name=\"categories[]\" value=\"" . $c->id . "\" type=\"checkbox\" onclick='clearAllIcalCategories(this);' ";
-						if (!$input->get('categories', 0, null))
+						if (!$input->get('categories', 0, 'array'))
 						{
 							//$cb=$cb." CHECKED";
 						}
-						else if ($input->get('categories', 0, null) && in_array($c->id, $input->post->get('categories', '', null)))
+						else if ($input->get('categories', 0, 'array') && in_array($c->id, $input->post->get('categories', '', 'array')))
 						{
 							$cb = $cb . " CHECKED";
 						}
@@ -168,12 +168,12 @@ else
 				// All years
 				$yt      = "<input id=\"clearYears\" name=\"years[]\" type=\"checkbox\" value=\"0\"  onclick='clearIcalYears(this);' ";
 				$checked = false;
-				if (!$input->get('years', 0, null))
+				if (!$input->get('years', 0, 'array'))
 				{
 					$yt      = $yt . " CHECKED";
 					$checked = true;
 				}
-				else if ($input->get('years', 0, null) && in_array(0, $input->post->get('years', '', null)))
+				else if ($input->get('years', 0, 'array') && in_array(0, $input->post->get('years', '', 'array')))
 				{
 					$yt      = $yt . " CHECKED";
 					$checked = true;
@@ -206,11 +206,11 @@ else
 					foreach ($year AS $y)
 					{
 						$yt = "<input id=\"clearYears\" name=\"years[]\" type=\"checkbox\" value=\"" . $y . "\" onclick='clearAllIcalYears(this);' ";
-						if (!$input->get('years', 0, null))
+						if (!$input->get('years', 0, 'array'))
 						{
 							//$yt = $yt . " CHECKED";
 						}
-						else if ($input->get('years', 0, null) && in_array($y, $input->post->get('years', '', null)))
+						else if ($input->get('years', 0, 'array') && in_array($y, $input->post->get('years', '', 'array')))
 						{
 							$yt = $yt . " CHECKED";
 						}
