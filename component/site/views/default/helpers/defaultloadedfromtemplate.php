@@ -1980,7 +1980,15 @@ function DefaultLoadedFromTemplate($view, $template_name, $event, $mask, $templa
                         $replace[] = Text::_('JEV_EVENT_ADRESSE') . "&nbsp;";
                         $blank[]   = "";
                         $search[]  = "{{LOCATION}}";
-                        $replace[] = $event->location();
+						$location = $event->location();
+						if (is_object($location))
+						{
+							$replace[] = $location->title;
+						}
+						else
+						{
+							$replace[] = $location;
+						}
                         $blank[]   = "";
                     }
                     else

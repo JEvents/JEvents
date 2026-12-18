@@ -85,7 +85,7 @@ $j5plus = version_compare(JVERSION, "5.0", "ge") ? "j5plus" : "";
         <?php
         if (empty($tmpl) && !$app->isClient('site'))
         {
-	        echo LayoutHelper::render('gslframework.leftbar');
+	        echo LayoutHelper::render('gslframework.leftbar', null, JPATH_ADMINISTRATOR. "/components/com_jevents/layouts" );
         }
         ?>
         <!-- /LEFT BAR -->
